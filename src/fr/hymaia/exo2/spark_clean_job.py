@@ -2,14 +2,13 @@ import pyspark.sql.functions as f
 from pyspark.sql import SparkSession
 
 
-def main():
-    spark = SparkSession.builder \
-        .appName("wordcount") \
-        .master("local[*]") \
-        .getOrCreate()
+def main(spark=SparkSession.builder.appName("wordcount").master("local[*]").getOrCreate(),
+         client_file="src/resources/exo2/clients_bdd.csv",
+         city_file="src/resources/exo2/city_zipcode.csv",
+         output_file="data/exo2/clean"):
 
-    df_city = spark.read.option("header", True).csv("src/resources/exo2/city_zipcode.csv")
-    df_clients = spark.read.option("header", True).csv("src/resources/exo2/clients_bdd.csv")
+    df_city = spark.read.option("header", True).csv(city_file)
+    df_clients = spark.read.option("header", True).csv(client_file)
 
     # Filter age > 18
     df_clients_major = filter_on_age(df_clients)
@@ -23,7 +22,7 @@ def main():
     df_clients_major_cities_dpt.write \
         .mode("overwrite") \
         .option("header", True) \
-        .parquet("data/exo2/clean")
+        .parquet(output_file)
 
 
 def filter_on_age(df, col_name="age"):
