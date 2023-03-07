@@ -12,7 +12,7 @@ Nous verrons aussi comment utiliser des UDF Scala en Python.
 
 ### UDF Python
 
-Créez le fichier `scr.fr.hymaia.exo4.python_udf.py`
+Créez le fichier `src.fr.hymaia.exo4.python_udf.py`
 
 Notre source de données `sell` contient les 4 colonnes suivantes :
 

@@ -18,7 +18,7 @@ def main():
         .parquet("data/exo2/aggregate")
 
 
-def agg_pop_by_departement(df, dpt_col_name="departement"):
+def agg_pop_by_departement(df, dpt_col_name="department"):
     return df.groupBy(dpt_col_name).count() \
         .withColumnRenamed("count", "nb_people") \
-        .sort(f.desc(f.col("nb_people")), f.col(dpt_col_name))
+        .sort(f.col("nb_people") * -1, f.col(dpt_col_name))
