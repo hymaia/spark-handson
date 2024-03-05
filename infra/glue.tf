@@ -6,7 +6,7 @@ resource "aws_glue_job" "exo2_clean_job" {
     script_location = "s3://${aws_s3_bucket.bucket.bucket}/spark-jobs/exo2_glue_job.py"
   }
 
-  glue_version = "3.0"
+  glue_version = "4.0"
   number_of_workers = 2
   worker_type = "Standard"
 

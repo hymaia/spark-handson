@@ -4,18 +4,19 @@ from awsglue.context import GlueContext
 from awsglue.job import Job
 from awsglue.utils import getResolvedOptions
 from pyspark.sql import SparkSession
-# TODO : import custom spark code dependencies
+from src.fr.hymaia.exo2.spark_clean_job import main
 
 if __name__ == '__main__':
     spark = SparkSession.builder.getOrCreate()
     glueContext = GlueContext(spark.sparkContext)
     job = Job(glueContext)
-    args = getResolvedOptions(sys.argv, ["JOB_NAME", "PARAM_1", "PARAM_2"])
+    args = getResolvedOptions(sys.argv, ["JOB_NAME", "CLIENT_FILE", "CITY_FILE", "OUTPUT_FILE"])
     job.init(args['JOB_NAME'], args)
 
-    param1 = args["PARAM_1"]
-    param2 = args["PARAM_2"]
+    CLIENT_FILE = args["CLIENT_FILE"]
+    CITY_FILE = args["CITY_FILE"]
+    OUTPUT_FILE = args["OUTPUT_FILE"]
 
-    # TODO : call function to run spark transformations
+    main(spark, CLIENT_FILE, CITY_FILE, OUTPUT_FILE)
 
     job.commit()
